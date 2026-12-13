@@ -1,0 +1,106 @@
+{
+  "run": "pw78-2c86e7035a52",
+  "image": "sha256:b39b94ba52e1ad7b5ae2a273c8c6cf4fcb103ace2bc98e98575800c09339037c",
+  "docker_engine": "29.10.1",
+  "volumes": {
+    "working": "08f147d6d3ce2dffa1b906a9c96607e3f4bcdf50ef6492f5c6f9ac90d0810e4d",
+    "empty": "30e34ff6f6cb05e02af24b2490997ddd1ac993ee97036ef1da3833363c9a2679",
+    "recovered": "12503fe87cba3bfa160f9f3742dd633e871c75b17d11be4002ad8ee892091b01"
+  },
+  "snapshot_utc": "2026-12-13T20:38:11.816+00:00",
+  "backup_completed_utc": "2026-12-13T20:38:12.139+00:00",
+  "failure_utc": "2026-12-13T20:38:12.182+00:00",
+  "verified_utc": "2026-12-13T20:38:16.518+00:00",
+  "recovery_seconds": 4.336,
+  "loss_window_seconds": 0.366,
+  "rto_seconds": 60,
+  "rpo_seconds": 300,
+  "rto": "MET",
+  "rpo": "MET",
+  "lost_ids": [
+    6,
+    7
+  ],
+  "lost_count": 2,
+  "original": [
+    {
+      "id": 1,
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    },
+    {
+      "id": 2,
+      "circuit": "Suzuka",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 14,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    },
+    {
+      "id": 3,
+      "circuit": "Monza",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 23,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    },
+    {
+      "id": 4,
+      "circuit": "Spa",
+      "start_tyres": "Hard",
+      "pit_stop_lap": 26,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    },
+    {
+      "id": 5,
+      "circuit": "Silverstone",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 16,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    }
+  ],
+  "after_backup": [
+    {
+      "id": 6,
+      "circuit": "Interlagos",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 24,
+      "second_tyres": "Soft",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:12+00:00",
+      "updated_at": "2026-12-13T20:38:12+00:00"
+    },
+    {
+      "id": 7,
+      "circuit": "Imola",
+      "start_tyres": "Hard",
+      "pit_stop_lap": 28,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:12+00:00",
+      "updated_at": "2026-12-13T20:38:12+00:00"
+    }
+  ],
+  "restore": {
+    "target": "/app/data/pitwall.db",
+    "clean_volume": true,
+    "verified_sha256": "ec15ada150b716b74e8b8dd7d61d90d87784d98d743b972f52aa316c79f26bcc",
+    "strategies": 5,
+    "integrity": "ok"
+  }
+}

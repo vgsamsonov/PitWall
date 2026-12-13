@@ -1,0 +1,715 @@
+[
+  {
+    "utc": "2026-12-13T20:38:11.148+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/health",
+    "body": null,
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.151+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/me",
+    "body": null,
+    "status": 200,
+    "response": {
+      "id": 2,
+      "name": "Blue Velocity Racing",
+      "plan": "Pro",
+      "strategy_limit": 10
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.154+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "body": null,
+    "status": 200,
+    "response": []
+  },
+  {
+    "utc": "2026-12-13T20:38:11.167+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "status": 201,
+    "response": {
+      "id": 1,
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.190+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Suzuka",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 14,
+      "second_tyres": "Medium"
+    },
+    "status": 201,
+    "response": {
+      "id": 2,
+      "circuit": "Suzuka",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 14,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.200+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Monza",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 23,
+      "second_tyres": "Hard"
+    },
+    "status": 201,
+    "response": {
+      "id": 3,
+      "circuit": "Monza",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 23,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.211+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Spa",
+      "start_tyres": "Hard",
+      "pit_stop_lap": 26,
+      "second_tyres": "Medium"
+    },
+    "status": 201,
+    "response": {
+      "id": 4,
+      "circuit": "Spa",
+      "start_tyres": "Hard",
+      "pit_stop_lap": 26,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.219+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Silverstone",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 16,
+      "second_tyres": "Hard"
+    },
+    "status": 201,
+    "response": {
+      "id": 5,
+      "circuit": "Silverstone",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 16,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.228+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "PATCH",
+    "path": "/strategies/1",
+    "body": null,
+    "status": 200,
+    "response": {
+      "id": 1,
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T20:38:11+00:00",
+      "updated_at": "2026-12-13T20:38:11+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:11.241+00:00",
+    "stage": "working",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 5,
+        "circuit": "Silverstone",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 16,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 4,
+        "circuit": "Spa",
+        "start_tyres": "Hard",
+        "pit_stop_lap": 26,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 3,
+        "circuit": "Monza",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 23,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Suzuka",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 14,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T20:38:12.160+00:00",
+    "stage": "before_failure",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Interlagos",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 24,
+      "second_tyres": "Soft"
+    },
+    "status": 201,
+    "response": {
+      "id": 6,
+      "circuit": "Interlagos",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 24,
+      "second_tyres": "Soft",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:12+00:00",
+      "updated_at": "2026-12-13T20:38:12+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:12.179+00:00",
+    "stage": "before_failure",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Imola",
+      "start_tyres": "Hard",
+      "pit_stop_lap": 28,
+      "second_tyres": "Medium"
+    },
+    "status": 201,
+    "response": {
+      "id": 7,
+      "circuit": "Imola",
+      "start_tyres": "Hard",
+      "pit_stop_lap": 28,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:12+00:00",
+      "updated_at": "2026-12-13T20:38:12+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:12.182+00:00",
+    "stage": "before_failure",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 7,
+        "circuit": "Imola",
+        "start_tyres": "Hard",
+        "pit_stop_lap": 28,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:12+00:00",
+        "updated_at": "2026-12-13T20:38:12+00:00"
+      },
+      {
+        "id": 6,
+        "circuit": "Interlagos",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 24,
+        "second_tyres": "Soft",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:12+00:00",
+        "updated_at": "2026-12-13T20:38:12+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "Silverstone",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 16,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 4,
+        "circuit": "Spa",
+        "start_tyres": "Hard",
+        "pit_stop_lap": 26,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 3,
+        "circuit": "Monza",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 23,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Suzuka",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 14,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T20:38:13.828+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/health",
+    "body": null,
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.847+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/me",
+    "body": null,
+    "status": 200,
+    "response": {
+      "id": 2,
+      "name": "Blue Velocity Racing",
+      "plan": "Pro",
+      "strategy_limit": 10
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.873+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "body": null,
+    "status": 200,
+    "response": []
+  },
+  {
+    "utc": "2026-12-13T20:38:13.891+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/1",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.893+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/2",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.913+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/3",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.940+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/4",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.957+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/5",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.974+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/6",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:13.976+00:00",
+    "stage": "empty",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/7",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:16.409+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/health",
+    "body": null,
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:16.413+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/me",
+    "body": null,
+    "status": 200,
+    "response": {
+      "id": 2,
+      "name": "Blue Velocity Racing",
+      "plan": "Pro",
+      "strategy_limit": 10
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:16.425+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 5,
+        "circuit": "Silverstone",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 16,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 4,
+        "circuit": "Spa",
+        "start_tyres": "Hard",
+        "pit_stop_lap": 26,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 3,
+        "circuit": "Monza",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 23,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Suzuka",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 14,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T20:38:16.428+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/6",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:16.446+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/7",
+    "body": null,
+    "status": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:16.503+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "body": {
+      "circuit": "Zandvoort",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 18,
+      "second_tyres": "Medium"
+    },
+    "status": 201,
+    "response": {
+      "id": 6,
+      "circuit": "Zandvoort",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 18,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:16+00:00",
+      "updated_at": "2026-12-13T20:38:16+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:16.518+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/6",
+    "body": null,
+    "status": 200,
+    "response": {
+      "id": 6,
+      "circuit": "Zandvoort",
+      "start_tyres": "Soft",
+      "pit_stop_lap": 18,
+      "second_tyres": "Medium",
+      "status": "Draft",
+      "created_at": "2026-12-13T20:38:16+00:00",
+      "updated_at": "2026-12-13T20:38:16+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T20:38:16.520+00:00",
+    "stage": "recovered",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "body": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 6,
+        "circuit": "Zandvoort",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 18,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:16+00:00",
+        "updated_at": "2026-12-13T20:38:16+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "Silverstone",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 16,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 4,
+        "circuit": "Spa",
+        "start_tyres": "Hard",
+        "pit_stop_lap": 26,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 3,
+        "circuit": "Monza",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 23,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Suzuka",
+        "start_tyres": "Soft",
+        "pit_stop_lap": 14,
+        "second_tyres": "Medium",
+        "status": "Draft",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T20:38:11+00:00",
+        "updated_at": "2026-12-13T20:38:11+00:00"
+      }
+    ]
+  }
+]

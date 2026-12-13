@@ -1,5 +1,13 @@
 # PitWall
 
+## Practical Works 7–8 | SaaS data backup and recovery
+
+[Experiment instructions](recovery/README.md) · [Short report with API output](recovery/REPORT.md) · [Backup](recovery/evidence/backup/pitwall.bak) · [HTTP log](recovery/evidence/http.json)
+
+From the root of this branch, run `py -3 recovery/experiment.py` for the full experiment or `py -3 recovery/experiment.py --replay recovery/evidence` to restore the submitted snapshot into a fresh Docker volume. Use `python3` on Linux. Both commands manage their own containers and do not require the manual setup below.
+
+## Practical Works 5–6 | Original service
+
 **Cloud Computing · Practical Works 5 and 6 · Samsonov V.G. · N4251c · ITMO University**
 
 PitWall is a local multi-tenant HTTP service for sim-racing teams. Red Apex Racing and Blue Velocity Racing share one FastAPI process and SQLite database. Each team saves, reviews and approves its own tyre and pit-stop strategies. Only synthetic data and local demonstration keys are used.

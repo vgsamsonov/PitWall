@@ -1,0 +1,55 @@
+01  BACKUP  |  Tenant B, Pro  |  Docker 29.10.1
+Volume 08f147d6d3ce | GET /strategies  200  |  5 records
+ID   Circuit        Start     Lap   Next      Status
+ 1   Monaco         Medium     20   Hard      Approved
+ 2   Suzuka         Soft       14   Medium    Draft
+ 3   Monza          Medium     23   Hard      Draft
+ 4   Spa            Hard       26   Medium    Draft
+ 5   Silverstone    Soft       16   Hard      Draft
+SQLite snapshot: 2026-12-13T20:38:11.816+00:00
+Host file: runs/pw78-2c86e7035a52/backup/pitwall.bak
+Integrity: ok  |  SHA-256: ec15ada150b716b7...
+
+02  BEFORE FAILURE  |  GET /strategies  200  |  7 records
+ID   Circuit        Start     Lap   Next      Status
+ 1   Monaco         Medium     20   Hard      Approved
+ 2   Suzuka         Soft       14   Medium    Draft
+ 3   Monza          Medium     23   Hard      Draft
+ 4   Spa            Hard       26   Medium    Draft
+ 5   Silverstone    Soft       16   Hard      Draft
+ 6   Interlagos     Medium     24   Soft      Draft
+ 7   Imola          Hard       28   Medium    Draft
+Added after backup: 6 Interlagos and 7 Imola
+
+03  SIMULATED LOSS  |  new empty volume 30e34ff6f6cb
+Failure started: 2026-12-13T20:38:12.182+00:00
+GET /me          200  |  Tenant B, Pro
+GET /strategies  200  |  []  |  0 records
+GET /strategies/1 through /strategies/7  |  404 for all seven IDs
+
+04  RESTORED ON A CLEAN VOLUME
+Volume 12503fe87cba | SHA-256 and integrity_check OK
+GET /strategies  200  |  5 records  |  all 8 fields match per record
+ID   Circuit        Start     Lap   Next      Status
+ 1   Monaco         Medium     20   Hard      Approved
+ 2   Suzuka         Soft       14   Medium    Draft
+ 3   Monza          Medium     23   Hard      Draft
+ 4   Spa            Hard       26   Medium    Draft
+ 5   Silverstone    Soft       16   Hard      Draft
+GET /strategies/6 and /strategies/7  404  |  both later plans absent
+
+05  WRITE AND READ AFTER RESTORE
+POST /strategies  201  |  Zandvoort  |  new ID 6
+GET /strategies/6  200  |  response equals POST result
+ID   Circuit        Start     Lap   Next      Status
+ 6   Zandvoort      Soft       18   Medium    Draft
+Verified: 2026-12-13T20:38:16.518+00:00
+Final count: 6  |  Interlagos and Imola still absent
+
+06  MEASURED RESULTS  |  UTC
+Snapshot: 2026-12-13T20:38:11.816+00:00
+Failure:  2026-12-13T20:38:12.182+00:00
+Verified: 2026-12-13T20:38:16.518+00:00
+Recovery time:    4.336 s  |  RTO 60 s  |  MET
+Data loss window: 0.366 s  |  RPO 300 s  |  MET
+Records lost: 2 of 7  |  5 recovered  |  write and read verified
