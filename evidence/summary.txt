@@ -1,0 +1,28 @@
+01  NORMAL USE   |   fresh database
+A  Red Apex Racing  |  Basic  |  0/3
+B  Blue Velocity Racing  |  Pro  |  0/10
+A  /strategies/1  Monaco  |  POST 201 Draft, list 200 (own only), GET 200
+A  PATCH 200 Approved  |  GET 200 Approved
+B  /strategies/2  Silverstone  |  POST 201 Draft, list 200 (own only), GET 200
+B  PATCH 200 Approved  |  GET 200 Approved
+PASS  Both teams completed the workflow.
+
+02  TENANT ISOLATION
+B  GET /strategies/2  200  Silverstone  Approved
+A  GET /strategies/2  404  Strategy not found.
+B  GET /strategies/2  200  Silverstone  Approved
+PASS  All response fields match, including both timestamps.
+
+03  PLAN LIMITS
+A  POST #2 and #3  201 Draft
+B  POST #2 and #3  201 Draft
+A  Basic  POST #4   403  |  3 -> 3  |  list unchanged
+B  Pro    POST #4   201  |  3 -> 4
+B  Pro    POST #11  403  |  10 -> 10  |  list unchanged
+PASS  Both plans enforce the stored strategy count.
+
+04  ADDITIONAL CHECKS
+Missing/invalid key 401  |  owner override, lap and tyres 422
+Foreign PATCH/DELETE 404  |  owner DELETE 204  |  slot reused 201
+Approved PATCH/DELETE 409  |  6 requests for 1 slot: 1 x 201, 5 x 403
+PASS  All checks passed. 62 HTTP exchanges saved.

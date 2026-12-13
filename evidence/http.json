@@ -1,0 +1,1946 @@
+[
+  {
+    "utc": "2026-12-13T18:28:13.017591+00:00",
+    "check": "setup",
+    "tenant": null,
+    "method": "GET",
+    "path": "/health",
+    "headers": {},
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.020177+00:00",
+    "check": "setup",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/me",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 1,
+      "name": "Red Apex Racing",
+      "plan": "Basic",
+      "strategy_limit": 3
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.022007+00:00",
+    "check": "setup",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": []
+  },
+  {
+    "utc": "2026-12-13T18:28:13.023702+00:00",
+    "check": "setup",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/me",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 2,
+      "name": "Blue Velocity Racing",
+      "plan": "Pro",
+      "strategy_limit": 10
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.025367+00:00",
+    "check": "setup",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": []
+  },
+  {
+    "utc": "2026-12-13T18:28:13.039602+00:00",
+    "check": "normal",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 1,
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.064569+00:00",
+    "check": "normal",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 2,
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.074821+00:00",
+    "check": "normal",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.076726+00:00",
+    "check": "normal",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies/1",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 1,
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.093864+00:00",
+    "check": "normal",
+    "tenant": "A",
+    "method": "PATCH",
+    "path": "/strategies/1",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 1,
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.096515+00:00",
+    "check": "normal",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies/1",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 1,
+      "circuit": "Monaco",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.098189+00:00",
+    "check": "normal",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 2,
+        "circuit": "Silverstone",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.099937+00:00",
+    "check": "normal",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 2,
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.116146+00:00",
+    "check": "normal",
+    "tenant": "B",
+    "method": "PATCH",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 2,
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.118833+00:00",
+    "check": "normal",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 2,
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.120641+00:00",
+    "check": "isolation",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 2,
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.122575+00:00",
+    "check": "isolation",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 404,
+    "actual": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.124183+00:00",
+    "check": "isolation",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 2,
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.136915+00:00",
+    "check": "limits",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "A Circuit 2",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 3,
+      "circuit": "A Circuit 2",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.154699+00:00",
+    "check": "limits",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "A Circuit 3",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 4,
+      "circuit": "A Circuit 3",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.166135+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 2",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 5,
+      "circuit": "B Circuit 2",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.175244+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 3",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 6,
+      "circuit": "B Circuit 3",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.178271+00:00",
+    "check": "limits",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 4,
+        "circuit": "A Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 3,
+        "circuit": "A Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.179995+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 6,
+        "circuit": "B Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "B Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Silverstone",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.181796+00:00",
+    "check": "limits",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Attempt 4",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 403,
+    "actual": 403,
+    "response": {
+      "detail": "Basic plan limit reached: 3 strategies."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.183377+00:00",
+    "check": "limits",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 4,
+        "circuit": "A Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 3,
+        "circuit": "A Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.199882+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Attempt 4",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 7,
+      "circuit": "Attempt 4",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.202561+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 7,
+        "circuit": "Attempt 4",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 6,
+        "circuit": "B Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "B Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Silverstone",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.208179+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 5",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 8,
+      "circuit": "B Circuit 5",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.230020+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 6",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 9,
+      "circuit": "B Circuit 6",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.247308+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 7",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 10,
+      "circuit": "B Circuit 7",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.268306+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 8",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 11,
+      "circuit": "B Circuit 8",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.287287+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 9",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 12,
+      "circuit": "B Circuit 9",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.295310+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "B Circuit 10",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 13,
+      "circuit": "B Circuit 10",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.300364+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 13,
+        "circuit": "B Circuit 10",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 12,
+        "circuit": "B Circuit 9",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 11,
+        "circuit": "B Circuit 8",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 10,
+        "circuit": "B Circuit 7",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 9,
+        "circuit": "B Circuit 6",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 8,
+        "circuit": "B Circuit 5",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 7,
+        "circuit": "Attempt 4",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 6,
+        "circuit": "B Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "B Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Silverstone",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.302505+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Attempt 11",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 403,
+    "actual": 403,
+    "response": {
+      "detail": "Pro plan limit reached: 10 strategies."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.304308+00:00",
+    "check": "limits",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 13,
+        "circuit": "B Circuit 10",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 12,
+        "circuit": "B Circuit 9",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 11,
+        "circuit": "B Circuit 8",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 10,
+        "circuit": "B Circuit 7",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 9,
+        "circuit": "B Circuit 6",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 8,
+        "circuit": "B Circuit 5",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 7,
+        "circuit": "Attempt 4",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 6,
+        "circuit": "B Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "B Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Silverstone",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.305770+00:00",
+    "check": "additional",
+    "tenant": null,
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {},
+    "body": null,
+    "expected": 401,
+    "actual": 401,
+    "response": {
+      "detail": "API key is required. Set X-API-Key in Swagger Authorize."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.307615+00:00",
+    "check": "additional",
+    "tenant": "invalid",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "wrong-demo-key"
+    },
+    "body": null,
+    "expected": 401,
+    "actual": 401,
+    "response": {
+      "detail": "Invalid or inactive API key."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.309578+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Invalid",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "tenant_id": 2
+    },
+    "expected": 422,
+    "actual": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "tenant_id"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": 2
+        }
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.311498+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Invalid",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 0,
+      "second_tyres": "Hard"
+    },
+    "expected": 422,
+    "actual": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "body",
+            "pit_stop_lap"
+          ],
+          "msg": "Input should be greater than or equal to 1",
+          "input": 0,
+          "ctx": {
+            "ge": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.313350+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Invalid",
+      "start_tyres": "Rain",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 422,
+    "actual": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "literal_error",
+          "loc": [
+            "body",
+            "start_tyres"
+          ],
+          "msg": "Input should be 'Soft', 'Medium' or 'Hard'",
+          "input": "Rain",
+          "ctx": {
+            "expected": "'Soft', 'Medium' or 'Hard'"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.315547+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "PATCH",
+    "path": "/strategies/7",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 404,
+    "actual": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.317740+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "DELETE",
+    "path": "/strategies/7",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 404,
+    "actual": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.319379+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/7",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 7,
+      "circuit": "Attempt 4",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.323858+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "DELETE",
+    "path": "/strategies/7",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 204,
+    "actual": 204,
+    "response": null
+  },
+  {
+    "utc": "2026-12-13T18:28:13.326983+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 13,
+        "circuit": "B Circuit 10",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 12,
+        "circuit": "B Circuit 9",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 11,
+        "circuit": "B Circuit 8",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 10,
+        "circuit": "B Circuit 7",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 9,
+        "circuit": "B Circuit 6",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 8,
+        "circuit": "B Circuit 5",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 6,
+        "circuit": "B Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "B Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Silverstone",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.329046+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/7",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 404,
+    "actual": 404,
+    "response": {
+      "detail": "Strategy not found."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.343260+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Replacement",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "id": 14,
+      "circuit": "Replacement",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.348183+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 14,
+        "circuit": "Replacement",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 13,
+        "circuit": "B Circuit 10",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 12,
+        "circuit": "B Circuit 9",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 11,
+        "circuit": "B Circuit 8",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 10,
+        "circuit": "B Circuit 7",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 9,
+        "circuit": "B Circuit 6",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 8,
+        "circuit": "B Circuit 5",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 6,
+        "circuit": "B Circuit 3",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 5,
+        "circuit": "B Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 2,
+        "circuit": "Silverstone",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.350028+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "PATCH",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 409,
+    "actual": 409,
+    "response": {
+      "detail": "Strategy is already Approved."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.351724+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "DELETE",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 409,
+    "actual": 409,
+    "response": {
+      "detail": "Only Draft strategies can be deleted."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.353243+00:00",
+    "check": "additional",
+    "tenant": "B",
+    "method": "GET",
+    "path": "/strategies/2",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-b-pro"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "id": 2,
+      "circuit": "Silverstone",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Approved",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.368174+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "DELETE",
+    "path": "/strategies/4",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 204,
+    "actual": 204,
+    "response": null
+  },
+  {
+    "utc": "2026-12-13T18:28:13.371001+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 3,
+        "circuit": "A Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  },
+  {
+    "utc": "2026-12-13T18:28:13.386874+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Concurrent 0",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": [
+      201,
+      403
+    ],
+    "actual": 201,
+    "response": {
+      "id": 15,
+      "circuit": "Concurrent 0",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard",
+      "status": "Draft",
+      "created_at": "2026-12-13T18:28:13+00:00",
+      "updated_at": "2026-12-13T18:28:13+00:00"
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.387858+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Concurrent 1",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": [
+      201,
+      403
+    ],
+    "actual": 403,
+    "response": {
+      "detail": "Basic plan limit reached: 3 strategies."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.389231+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Concurrent 2",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": [
+      201,
+      403
+    ],
+    "actual": 403,
+    "response": {
+      "detail": "Basic plan limit reached: 3 strategies."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.390096+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Concurrent 3",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": [
+      201,
+      403
+    ],
+    "actual": 403,
+    "response": {
+      "detail": "Basic plan limit reached: 3 strategies."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.390595+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Concurrent 5",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": [
+      201,
+      403
+    ],
+    "actual": 403,
+    "response": {
+      "detail": "Basic plan limit reached: 3 strategies."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.406848+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "POST",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "circuit": "Concurrent 4",
+      "start_tyres": "Medium",
+      "pit_stop_lap": 20,
+      "second_tyres": "Hard"
+    },
+    "expected": [
+      201,
+      403
+    ],
+    "actual": 403,
+    "response": {
+      "detail": "Basic plan limit reached: 3 strategies."
+    }
+  },
+  {
+    "utc": "2026-12-13T18:28:13.412760+00:00",
+    "check": "additional",
+    "tenant": "A",
+    "method": "GET",
+    "path": "/strategies",
+    "headers": {
+      "X-API-Key": "pitwall-demo-tenant-a-basic"
+    },
+    "body": null,
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "id": 15,
+        "circuit": "Concurrent 0",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 3,
+        "circuit": "A Circuit 2",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Draft",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      },
+      {
+        "id": 1,
+        "circuit": "Monaco",
+        "start_tyres": "Medium",
+        "pit_stop_lap": 20,
+        "second_tyres": "Hard",
+        "status": "Approved",
+        "created_at": "2026-12-13T18:28:13+00:00",
+        "updated_at": "2026-12-13T18:28:13+00:00"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+Docker engine 29.10.1
+Container /pitwall-check-4b3f3d5fb3 | running | image sha256:8ad5e72870f9a75cbe9baace1520f2be2803642ecb989286b8ba4e6d3424f754
+Python 3.14.11
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+fastapi==0.168.0
+h11==0.16.0
+idna==3.22
+opentelemetry-api==1.46.1
+pydantic==2.14.4
+pydantic_core==2.50.5
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.56.0
