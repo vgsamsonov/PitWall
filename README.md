@@ -1,6 +1,6 @@
 # PitWall
 
-**Cloud Computing · Practical Works 5 and 6 · Samsonov V.G. · N4250c · ITMO University**
+**Cloud Computing · Practical Works 5 and 6 · Samsonov V.G. · N4251c · ITMO University**
 
 PitWall is a local multi-tenant HTTP service for sim-racing teams. Red Apex Racing and Blue Velocity Racing share one FastAPI process and SQLite database. Each team saves, reviews and approves its own tyre and pit-stop strategies. Only synthetic data and local demonstration keys are used.
 
